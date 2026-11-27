@@ -66,12 +66,15 @@ h1 {
 
 #team {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px 32px;
 }
 
 .card {
     display: flex;
+    align-items: stretch;
+    position: relative;
+    min-width: 0;
     background: var(--card);
     color: var(--card-text);
     overflow: hidden;
@@ -83,6 +86,7 @@ h1 {
     width: 120px;
     height: auto;
     object-fit: cover;
+    object-position: center;
     flex: none;
     display: block;
 }
@@ -93,27 +97,33 @@ h1 {
     flex-direction: column;
     justify-content: center;
     gap: 6px;
+    flex: 1;
     min-width: 0;
 }
 
 .name {
-    font-family: "Fredoka", "quicksand", system-ui, sans-serif;
+    font-family: "Fredoka", "Quicksand", system-ui, sans-serif;
     text-transform: uppercase;
     font-weight: 700;
     font-size: 1.15rem;
+    line-height: 1.2;
     margin: 0;
     letter-spacing: 2px;
+    overflow-wrap: break-word;
 }
 
 .role {
     margin: 0;
     font-weight: 500;
+    line-height: 1.35;
+    overflow-wrap: break-word;
 }
 
 .mail {
     color: var(--mail);
     font-weight: 500;
     text-decoration: none;
+    line-height: 1.35;
     overflow-wrap: anywhere;
 }
 
@@ -121,27 +131,7 @@ h1 {
     text-decoration: underline;
 }
 
-@media (max-width:980px) {
-    #team {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width:620px) {
-    #team {
-        grid-template-columns: repeat(1fr);
-    }
-}
-
-.wrap {
-    padding: 36px 16px 56px;
-}
-
 /* Rimozione membro */
-
-.card {
-    position: relative;
-}
 
 .card button {
     position: absolute;
@@ -173,6 +163,10 @@ h1 {
     .remove {
         opacity: .7;
     }
+
+    .info {
+        padding-right: 36px;
+    }
 }
 
 /*form aggiunta */
@@ -185,19 +179,17 @@ h1 {
 .add h2 {
     font-family: "Fredoka", "Quicksand", system-ui, sans-serif;
     color: var(--title);
-    margin: 0 0 2px
+    margin: 0 0 2px;
 }
 
 #form-membro {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
 }
 
 #form-membro input[type="text"],
-#form-membro input[ type="email"
-
-],
+#form-membro input[type="email"],
 .file {
     font: inherit;
     padding: 12px 14px;
@@ -206,6 +198,8 @@ h1 {
     background: var(--card);
     color: var(--card-text);
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
 }
 
 #form-membro input::placeholder {
@@ -237,7 +231,7 @@ h1 {
 }
 
 button[type="submit"] {
-    font: inerhit;
+    font: inherit;
     font-weight: 700;
     padding: 12px 14px;
     border: 0;
@@ -251,8 +245,127 @@ button[type="submit"]:hover {
     filter: brightness(1.1);
 }
 
-@media (max-width:620px) {
+/* Responsive */
+@media (max-width: 1024px) {
+    .wrap {
+        padding: 44px 20px 64px;
+    }
+
+    #team {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        min-height: 108px;
+    }
+
+    .card img {
+        width: 108px;
+    }
+
+    .info {
+        padding: 12px 16px;
+    }
+
+    .name {
+        font-size: 1.05rem;
+        letter-spacing: 1px;
+    }
+
+    .role,
+    .mail {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .wrap {
+        padding: 32px 16px 48px;
+    }
+
+    h1 {
+        margin: 0 0 20px;
+    }
+
+    .intro {
+        margin: 0 auto 36px;
+        font-size: 1rem;
+    }
+
+    #team {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .card {
+        min-height: 96px;
+    }
+
+    .card img {
+        width: 96px;
+    }
+
+    .info {
+        padding: 12px 34px 12px 14px;
+        gap: 4px;
+    }
+
+    .name {
+        font-size: 1rem;
+        letter-spacing: 0.8px;
+    }
+
+    .role {
+        font-size: 0.92rem;
+    }
+
+    .mail {
+        font-size: 0.88rem;
+    }
+
+    .add {
+        margin-top: 44px;
+    }
+
     #form-membro {
-        grid-template-columns: 1fr
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    button[type="submit"] {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .wrap {
+        padding: 24px 12px 40px;
+    }
+
+    .card {
+        min-height: 84px;
+    }
+
+    .card img {
+        width: 80px;
+    }
+
+    .info {
+        padding: 10px 30px 10px 12px;
+        gap: 3px;
+    }
+
+    .name {
+        font-size: 0.92rem;
+        letter-spacing: 0.4px;
+    }
+
+    .role {
+        font-size: 0.84rem;
+    }
+
+    .mail {
+        font-size: 0.78rem;
     }
 }
